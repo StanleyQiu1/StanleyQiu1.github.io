@@ -1,1 +1,8 @@
+title: "Stanley Qiu | Engineering Log"
+description: "Things I'm building, learning, and thinking about."
 
+url: "https://stanleyqiu1.github.io"
+baseurl: ""
+
+markdown: kramdown
+permalink: /blog/:title/
