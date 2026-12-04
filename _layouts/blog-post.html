@@ -8,25 +8,39 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <link rel="icon" type="image/png" href="/images/Q%20logo.png">
-    <link rel="shortcut icon" href="/images/Q%20logo.png">
-
     <title>{{ page.title | escape }} // Stanley Qiu</title>
 
-    <link rel="stylesheet"
-          href="{{ '/blog/terminal.css' | relative_url }}">
+    <!-- Q LOGO FAVICON -->
+    <link rel="icon"
+          type="image/png"
+          href="/images/Q%20logo.png?v=2">
 
+    <link rel="shortcut icon"
+          type="image/png"
+          href="/images/Q%20logo.png?v=2">
+
+    <!-- TERMINAL STYLING -->
+    <link rel="stylesheet"
+          href="/blog/terminal.css">
+
+    <!-- GOOGLE ANALYTICS -->
     {% if site.google_analytics_id and site.google_analytics_id != "" %}
     <script async
       src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics_id }}">
     </script>
+
     <script>
         window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+
         gtag('js', new Date());
         gtag('config', '{{ site.google_analytics_id }}');
     </script>
     {% endif %}
+
 </head>
 
 <body>
@@ -45,6 +59,10 @@
             // build. debug. learn. think.
         </p>
 
+        <p class="comment">
+            // hardware | fpga | embedded | systems | AI | tech
+        </p>
+
     </header>
 
 
@@ -52,13 +70,21 @@
 
     <nav class="article-nav">
 
-        <a href="/blog/">[back to blog]</a>
+        <a href="/blog/">
+            [back to blog]
+        </a>
 
-        <a href="/">[home]</a>
+        <a href="/">
+            [home]
+        </a>
 
-        <a href="/projects.html">[projects]</a>
+        <a href="/projects.html">
+            [projects]
+        </a>
 
-        <a href="/">[exit]</a>
+        <a href="/">
+            [exit]
+        </a>
 
     </nav>
 
@@ -66,6 +92,8 @@
     <!-- ARTICLE -->
 
     <main>
+
+        <!-- TERMINAL COMMAND -->
 
         <p class="command">
 
@@ -78,10 +106,14 @@
         </p>
 
 
+        <!-- POST TITLE -->
+
         <h1 class="article-title">
             // {{ page.title | escape }}
         </h1>
 
+
+        <!-- POST METADATA -->
 
         <div class="article-meta">
 
@@ -102,7 +134,7 @@
         </div>
 
 
-        <!-- MARKDOWN CONTENT APPEARS HERE -->
+        <!-- BLOG POST CONTENT -->
 
         <article class="article-body">
 
@@ -141,4 +173,3 @@
 
 </body>
 </html>
-
