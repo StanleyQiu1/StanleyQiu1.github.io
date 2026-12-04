@@ -1,13 +1,6 @@
 
----
-layout: null
-title: "Engineering Log"
-permalink: /blog/
----
-
 <!DOCTYPE html>
 <html lang="en">
-
 
 <head>
     <meta charset="UTF-8">
@@ -16,25 +9,26 @@ permalink: /blog/
 
     <title>Engineering Log // Stanley Qiu</title>
 
-    <!-- Q Logo Favicon -->
-    <link rel="icon" type="image/png" href="/images/Q%20logo.png?v=3">
-    <link rel="shortcut icon" type="image/png" href="/images/Q%20logo.png?v=3">
+    <meta name="description"
+          content="Stanley Qiu's engineering log. Development updates, technical notes, experiments, and thoughts on technology.">
 
-    <!-- Blog CSS -->
+    <!-- Q Logo -->
+    <link rel="icon"
+          type="image/png"
+          href="/images/Q%20logo.png?v=4">
+
+    <link rel="shortcut icon"
+          type="image/png"
+          href="/images/Q%20logo.png?v=4">
+
+    <!-- Terminal CSS -->
     <link rel="stylesheet" href="/blog/terminal.css">
 
-
-    {% if site.google_analytics_id and site.google_analytics_id != "" %}
-    <script async
-      src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics_id }}">
-    </script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', '{{ site.google_analytics_id }}');
-    </script>
-    {% endif %}
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+    </style>
 </head>
 
 <body>
@@ -44,6 +38,7 @@ permalink: /blog/
     <!-- HEADER -->
 
     <header>
+
         <p class="site-title">
             // Stanley Qiu - Engineering Log
         </p>
@@ -55,6 +50,7 @@ permalink: /blog/
         <p class="comment">
             // hardware | fpga | embedded | systems | AI | tech
         </p>
+
     </header>
 
 
@@ -65,6 +61,7 @@ permalink: /blog/
         <aside class="sidebar">
 
             <section>
+
                 <p class="command">
                     <span class="prompt">stanley@lab:~/blog$</span>
                     tree
@@ -76,28 +73,29 @@ permalink: /blog/
 ├── <a href="?type=thoughts">thoughts/</a>
 ├── <a href="./">archive/</a>
 └── <a href="#about">about.md</a></div>
+
             </section>
 
 
+            <!-- TOPIC TAGS -->
+
             <section>
+
                 <p class="command">
                     <span class="prompt">stanley@lab:~/blog$</span>
                     ls tags/
                 </p>
 
                 <div class="tags">
-                    {% assign sorted_tags = site.tags | sort %}
-
-                    {% for tag in sorted_tags %}
-
-                    <a href="?tag={{ tag[0] | url_encode }}">
-                        [{{ tag[0] | escape }}]
-                    </a>
-
-                    {% endfor %}
+                    <a href="?tag=engineering">[engineering]</a>
+                    <a href="?tag=hardware">[hardware]</a>
+                    <a href="?tag=software">[software]</a>
                 </div>
+
             </section>
 
+
+            <!-- NAVIGATION -->
 
             <section class="navigation">
 
@@ -135,6 +133,7 @@ permalink: /blog/
                 ls -l latest/
             </p>
 
+
             <!-- SEARCH -->
 
             <p>
@@ -150,7 +149,7 @@ permalink: /blog/
             </p>
 
 
-            <!-- POST LIST -->
+            <!-- BLOG POSTS -->
 
             <table class="posts-table">
 
@@ -162,47 +161,49 @@ permalink: /blog/
                     </tr>
                 </thead>
 
-                <tbody>
+                <tbody id="postList">
 
-                {% for post in site.posts %}
+                    <!-- POST 001 -->
 
-                {% assign kind = post.category | default: "notes" | downcase %}
+                    <tr class="post-row"
+                        data-type="devlog"
+                        data-tags="engineering hardware software">
 
-                <tr class="post-row"
-                    data-type="{{ kind | escape }}"
-                    data-tags="{{ post.tags | join: ' ' | downcase | escape }}">
+                        <td class="post-date">
+                            2026-12-04
+                        </td>
 
-                    <td class="post-date">
-                        {{ post.date | date: "%Y-%m-%d" }}
-                    </td>
+                        <td class="post-category devlog">
+                            [devlog]
+                        </td>
 
-                    <td class="post-category {{ kind | escape }}">
-                        [{{ kind | escape }}]
-                    </td>
+                        <td>
 
-                    <td>
+                            <a class="post-title"
+                               href="posts/starting-an-engineering-log.html">
+                                Starting an Engineering Log
+                            </a>
 
-                        <a class="post-title"
-                           href="{{ post.url | relative_url }}">
-                            {{ post.title | escape }}
-                        </a>
+                            <p class="post-description">
+                                Why I'm starting a blog to document
+                                what I'm building, learning, and
+                                thinking about.
+                            </p>
 
-                        <p class="post-description">
-                            {{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 145 | escape }}
-                        </p>
+                        </td>
 
-                    </td>
+                    </tr>
 
-                </tr>
-
-                {% endfor %}
+                    <!-- ADD FUTURE POSTS ABOVE THIS LINE -->
 
                 </tbody>
 
             </table>
 
+
             <p id="noResults" class="muted" hidden>
                 No matching posts.
+                <a href="./">[show all]</a>
             </p>
 
 
@@ -218,18 +219,26 @@ permalink: /blog/
                 <h2># Engineering Log</h2>
 
                 <p>
-                    A personal log of what I'm currently working on,
-                    learning, and thinking about.
+                    A personal log of what I'm currently
+                    working on, learning, and thinking about.
                 </p>
 
                 <p>
                     Development updates, technical notes,
-                    debugging experiences, and my opinions on
-                    hardware, software, and technology.
+                    debugging experiences, and my opinions
+                    on hardware, software, and technology.
+                </p>
+
+                <p>
+                    This isn't another projects page.
+                    It's a record of the progress, problems,
+                    fixes, and ideas behind my work.
                 </p>
 
             </section>
 
+
+            <!-- TERMINAL CURSOR -->
 
             <p style="margin-top: 35px;">
                 <span class="prompt">stanley@lab:~/blog$</span>
@@ -243,46 +252,50 @@ permalink: /blog/
 </div>
 
 
+<!-- SEARCH AND FILTER SCRIPT -->
+
 <script>
 
-    const searchInput = document.getElementById("postSearch");
-    const rows = document.querySelectorAll(".post-row");
-    const noResults = document.getElementById("noResults");
+const searchInput = document.getElementById("postSearch");
+const rows = document.querySelectorAll(".post-row");
+const noResults = document.getElementById("noResults");
 
-    const params = new URLSearchParams(window.location.search);
+const params = new URLSearchParams(window.location.search);
 
-    const selectedType = (params.get("type") || "").toLowerCase();
-    const selectedTag = (params.get("tag") || "").toLowerCase();
+const selectedType = (params.get("type") || "").toLowerCase();
+const selectedTag = (params.get("tag") || "").toLowerCase();
 
-    function filterPosts() {
+function filterPosts() {
 
-        const search = searchInput.value.toLowerCase().trim();
-        let visible = 0;
+    const search = searchInput.value.toLowerCase().trim();
+    let visible = 0;
 
-        rows.forEach(row => {
+    rows.forEach(row => {
 
-            const text = row.textContent.toLowerCase();
-            const type = row.dataset.type;
-            const tags = (row.dataset.tags || "").split(/\s+/);
+        const text = row.textContent.toLowerCase();
+        const type = row.dataset.type;
+        const tags = (row.dataset.tags || "").split(/\s+/);
 
-            const matches =
-                (!selectedType || type === selectedType) &&
-                (!selectedTag || tags.includes(selectedTag)) &&
-                (!search || text.includes(search));
+        const matches =
+            (!selectedType || type === selectedType) &&
+            (!selectedTag || tags.includes(selectedTag)) &&
+            (!search || text.includes(search));
 
-            row.hidden = !matches;
+        row.hidden = !matches;
 
-            if (matches) visible++;
+        if (matches) {
+            visible++;
+        }
 
-        });
+    });
 
-        noResults.hidden = visible > 0 || rows.length === 0;
+    noResults.hidden = visible > 0;
 
-    }
+}
 
-    searchInput.addEventListener("input", filterPosts);
+searchInput.addEventListener("input", filterPosts);
 
-    filterPosts();
+filterPosts();
 
 </script>
 
