@@ -1,1 +1,290 @@
-ph
+
+---
+layout: null
+title: "Engineering Log"
+permalink: /blog/
+---
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Engineering Log // Stanley Qiu</title>
+
+    <link rel="stylesheet"
+          href="{{ '/blog/terminal.css' | relative_url }}">
+
+    {% if site.google_analytics_id and site.google_analytics_id != "" %}
+    <script async
+      src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics_id }}">
+    </script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', '{{ site.google_analytics_id }}');
+    </script>
+    {% endif %}
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <header>
+        <p class="site-title">
+            // Stanley Qiu - Engineering Log
+        </p>
+
+        <p class="comment">
+            // build. debug. learn. think.
+        </p>
+
+        <p class="comment">
+            // hardware | fpga | embedded | systems | AI | tech
+        </p>
+    </header>
+
+
+    <div class="blog-layout">
+
+        <!-- LEFT SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <section>
+                <p class="command">
+                    <span class="prompt">stanley@lab:~/blog$</span>
+                    tree
+                </p>
+
+                <div class="file-tree">blog/
+├── <a href="?type=devlog">devlog/</a>
+├── <a href="?type=notes">notes/</a>
+├── <a href="?type=thoughts">thoughts/</a>
+├── <a href="./">archive/</a>
+└── <a href="#about">about.md</a></div>
+            </section>
+
+
+            <section>
+                <p class="command">
+                    <span class="prompt">stanley@lab:~/blog$</span>
+                    ls tags/
+                </p>
+
+                <div class="tags">
+                    {% assign sorted_tags = site.tags | sort %}
+
+                    {% for tag in sorted_tags %}
+
+                    <a href="?tag={{ tag[0] | url_encode }}">
+                        [{{ tag[0] | escape }}]
+                    </a>
+
+                    {% endfor %}
+                </div>
+            </section>
+
+
+            <section class="navigation">
+
+                <div>
+                    <a href="/">[home]</a>
+                    <span class="muted"> → ../</span>
+                </div>
+
+                <div>
+                    <a href="/projects.html">[projects]</a>
+                    <span class="muted"> → ../projects.html</span>
+                </div>
+
+                <div>
+                    <a href="/#about">[about]</a>
+                    <span class="muted"> → ../#about</span>
+                </div>
+
+                <div>
+                    <a href="/">[exit]</a>
+                    <span class="muted"> → ../</span>
+                </div>
+
+            </section>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <p class="command">
+                <span class="prompt">stanley@lab:~/blog$</span>
+                ls -l latest/
+            </p>
+
+            <!-- SEARCH -->
+
+            <p>
+                <span class="prompt">stanley@lab:~/blog$</span>
+                grep -i
+
+                <input
+                    class="search-input"
+                    id="postSearch"
+                    type="search"
+                    placeholder="search posts..."
+                    aria-label="Search blog posts">
+            </p>
+
+
+            <!-- POST LIST -->
+
+            <table class="posts-table">
+
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Type</th>
+                        <th>Title</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for post in site.posts %}
+
+                {% assign kind = post.category | default: "notes" | downcase %}
+
+                <tr class="post-row"
+                    data-type="{{ kind | escape }}"
+                    data-tags="{{ post.tags | join: ' ' | downcase | escape }}">
+
+                    <td class="post-date">
+                        {{ post.date | date: "%Y-%m-%d" }}
+                    </td>
+
+                    <td class="post-category {{ kind | escape }}">
+                        [{{ kind | escape }}]
+                    </td>
+
+                    <td>
+
+                        <a class="post-title"
+                           href="{{ post.url | relative_url }}">
+                            {{ post.title | escape }}
+                        </a>
+
+                        <p class="post-description">
+                            {{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 145 | escape }}
+                        </p>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            <p id="noResults" class="muted" hidden>
+                No matching posts.
+            </p>
+
+
+            <!-- ABOUT -->
+
+            <section id="about" class="about-section">
+
+                <p class="command">
+                    <span class="prompt">stanley@lab:~/blog$</span>
+                    cat about.md
+                </p>
+
+                <h2># Engineering Log</h2>
+
+                <p>
+                    A personal log of what I'm currently working on,
+                    learning, and thinking about.
+                </p>
+
+                <p>
+                    Development updates, technical notes,
+                    debugging experiences, and my opinions on
+                    hardware, software, and technology.
+                </p>
+
+                <p>
+                    This isn't another projects page.
+                    It's a record of the process behind the work:
+                    the progress, problems, fixes, and ideas.
+                </p>
+
+            </section>
+
+
+            <p style="margin-top: 35px;">
+                <span class="prompt">stanley@lab:~/blog$</span>
+                <span class="cursor"></span>
+            </p>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    const searchInput = document.getElementById("postSearch");
+    const rows = document.querySelectorAll(".post-row");
+    const noResults = document.getElementById("noResults");
+
+    const params = new URLSearchParams(window.location.search);
+
+    const selectedType = (params.get("type") || "").toLowerCase();
+    const selectedTag = (params.get("tag") || "").toLowerCase();
+
+    function filterPosts() {
+
+        const search = searchInput.value.toLowerCase().trim();
+        let visible = 0;
+
+        rows.forEach(row => {
+
+            const text = row.textContent.toLowerCase();
+            const type = row.dataset.type;
+            const tags = (row.dataset.tags || "").split(/\s+/);
+
+            const matches =
+                (!selectedType || type === selectedType) &&
+                (!selectedTag || tags.includes(selectedTag)) &&
+                (!search || text.includes(search));
+
+            row.hidden = !matches;
+
+            if (matches) visible++;
+
+        });
+
+        noResults.hidden = visible > 0 || rows.length === 0;
+
+    }
+
+    searchInput.addEventListener("input", filterPosts);
+
+    filterPosts();
+
+</script>
+
+</body>
+</html>
